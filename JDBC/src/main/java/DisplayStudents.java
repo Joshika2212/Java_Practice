@@ -1,5 +1,6 @@
 //package JDBC.src.main.java;
 
+import java.math.BigDecimal;
 import java.sql.*;
 
 public class DisplayStudents {
@@ -17,11 +18,15 @@ public class DisplayStudents {
 
             while (rs.next()) {
 
-                System.out.println("ID: " + rs.getInt("STUDENT_ID"));
-                System.out.println("Name: " + rs.getString("STUDENT_NAME"));
-                System.out.println("Department: " + rs.getString("DEPARTMENT"));
-                System.out.println("Marks: " + rs.getDouble("MARKS"));
-                System.out.println("Email: " + rs.getString("EMAIL"));
+                //System.out.println("ID: " + rs.getInt("STUDENT_ID"));
+                //System.out.println("Name: " + rs.getString("STUDENT_NAME"));
+                //System.out.println("Department: " + rs.getString("DEPARTMENT"));
+                BigDecimal marks = rs.getBigDecimal("MARKS");
+                if(marks == null)
+                System.out.println("Marks is null ");
+                else
+                    System.out.println("Marks is not null");
+                //System.out.println("Email: " + rs.getString("EMAIL"));
 
                 System.out.println("--------------------");
             }

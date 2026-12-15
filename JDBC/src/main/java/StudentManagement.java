@@ -15,7 +15,8 @@ public class StudentManagement {
             System.out.println("2. Display Students");
             System.out.println("3. Update Marks");
             System.out.println("4. Delete Student");
-            System.out.println("5. Exit");
+            System.out.println("5. Get Student Email");
+            System.out.println("6. Exit");
 
             System.out.print("Enter Choice: ");
             int choice = sc.nextInt();
@@ -111,7 +112,20 @@ public class StudentManagement {
 
                     ps.close();
 
-                } else if (choice == 5) {
+                } else if(choice == 5){
+                    System.out.println("Enter email:");
+                    String email = sc.next();
+
+                    //Statement st = con.createStatement();
+                    PreparedStatement ps = con.prepareStatement("Select student_id, student_name from jdbc_students where email=?");
+                    ps.setString(1,email);
+                    ResultSet rs = ps.executeQuery();
+                    while(rs.next()){
+                        System.out.println("Id: "+ rs.getInt("Student_id")+ " "+ "Name: "+rs.getString("Student_Name"));
+                    }
+                    ps.close();
+
+                }else if (choice == 6) {
 
                     con.close();
                     break;
